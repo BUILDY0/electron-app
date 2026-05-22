@@ -1,0 +1,55 @@
+# electron-builder 打包配置
+appId: com.jackraylei.electron-learn-app
+productName: ElectronLearnApp
+copyright: Copyright © 2026 jackraylei
+
+directories:
+  output: release/${version}
+  buildResources: build
+
+# 需要被打包进可执行产物的文件
+files:
+  - dist
+  - dist-electron
+
+# 排除调试相关文件
+asar: true
+
+# Windows 配置：同时生成 NSIS 安装包（.exe）与 Portable 免安装版（.exe）
+win:
+  # 显式指定 Windows 图标；不写也会从 buildResources(build/) 自动识别 icon.ico
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: ${productName}-Setup-${version}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+
+# Portable 配置：免安装单文件版，双击直接运行
+portable:
+  artifactName: ${productName}-Portable-${version}.${ext}
+
+# Mac 配置（可选）
+mac:
+  # macOS 图标（必须 .icns 格式，1024x1024）
+  icon: build/icon.icns
+  target:
+    - dmg
+  artifactName: ${productName}-${version}.${ext}
+
+# Linux 配置（可选）
+linux:
+  # Linux 通常使用 PNG，会被自动重采样为多种尺寸
+  icon: build/icon.png
+  target:
+    - AppImage
+  artifactName: ${productName}-${version}.${ext}

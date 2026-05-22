@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Content-Security-Policy（内容安全策略）：限制资源加载来源，是 Electron 应用安全的最后一道防线。
+      - default-src 'self'：默认只允许加载同源资源
+      - style-src 'unsafe-inline'：Vue 单文件组件需要内联样式
+      - 'unsafe-eval' 与 ws:：仅开发期 Vite HMR 需要；electron-builder 打包后可手动收紧
+    -->
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' 'unsafe-eval';
+      style-src 'self' 'unsafe-inline';
+      img-src 'self' data:;
+      connect-src 'self' ws: wss: http://localhost:* http://127.0.0.1:*;
+      font-src 'self' data:;
+    " />
+    <title>Electron 学习脚手架</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

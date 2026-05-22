@@ -1,0 +1,78 @@
+@use './variables.scss' as *;
+
+// 暗色主题（默认）
+:root,
+:root[data-theme='dark'] {
+  --c-primary: #2c8af8;
+  --c-primary-dark: #1f6dd4;
+  --c-bg: #1e1f25;
+  --c-bg-light: #282a33;
+  --c-text: #e6e8ee;
+  --c-text-muted: #9aa0ac;
+  --c-border: #353841;
+  --c-success: #3ddc97;
+  --c-warn: #ffb648;
+  --c-danger: #ff5c5c;
+}
+
+// 亮色主题
+:root[data-theme='light'] {
+  --c-primary: #1f6dd4;
+  --c-primary-dark: #15549f;
+  --c-bg: #f6f7fb;
+  --c-bg-light: #ffffff;
+  --c-text: #1e2230;
+  --c-text-muted: #5b6275;
+  --c-border: #d9dde6;
+  --c-success: #1aa56b;
+  --c-warn: #d98300;
+  --c-danger: #d94545;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  width: 100%;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background-color: $bg;
+  color: $text;
+  overflow: hidden;
+}
+
+a {
+  color: $primary;
+  text-decoration: none;
+
+  &:hover {
+    color: $primary-dark;
+  }
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+code {
+  font-family: 'Consolas', 'Monaco', monospace;
+  background-color: rgba(127, 127, 127, 0.14);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: $border;
+  border-radius: 4px;
+}
